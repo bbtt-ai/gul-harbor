@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Кафе у моря</title><link rel="stylesheet" href="css/style.css"></head><body>
+<div id="hud"><span><img class="hi" src="assets/ui/coin.png"> <b id="coins"></b></span><span><img class="hi" src="assets/ui/gem.png"> <b id="gems"></b></span><span><img class="hi" src="assets/ui/star.png"> <b id="stars"></b></span><span><img class="hi" src="assets/ui/energy.png"> <b id="energy"></b></span><span><img class="hi" src="assets/ui/ticket.png"> <b id="tickets"></b></span><span>XP <b id="xp"></b></span><button id="undo"><img src="assets/ui2/undo.png"></button></div>
+<main>
+<section id="home" class="screen"><div id="loc"><img id="locImg"><div id="npcs"></div></div><h3 id="chTitle"></h3><div id="tasks"></div><div id="clues"></div></section>
+<section id="merge" class="screen active"><div id="orders"></div><div id="board"></div><div class="hint">Клик по генератору — предмет. Перетащи одинаковые друг на друга.</div></section>
+</main>
+<nav><button data-s="merge"><i class="ni" id="n1"></i><span>Поле</span></button><button data-s="home"><i class="ni" id="n2"></i><span>Дом</span></button><button data-m="shop"><img src="assets/ui2/cart.png"><span>Магазин</span></button><button id="bagBtn" data-m="bag"><img src="assets/ui2/bag.png"><span>Рюкзак</span></button><button data-m="wheel"><i class="ni" id="n3"></i><span>Колесо</span></button><button data-m="daily"><img src="assets/ui2/gift.png"><span>Награды</span></button><button data-m="album"><i class="ni" id="n4"></i><span>Альбом</span></button></nav>
+<div id="modal" hidden><div id="wrap"><div class="box" id="mbox"></div><button id="mx"></button></div></div>
+<script type="module" src="js/main.js"></script></body></html>
