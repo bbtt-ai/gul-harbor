@@ -1,4 +1,4 @@
-import {CH,GENS,ORD} from './data.js';import {S,save,snap,clearHist} from './state.js';import {beep,fly} from './fx.js';
+import {CH,GENS,ORD,CHARS} from './data.js';import {S,save,snap,clearHist} from './state.js';import {beep,fly} from './fx.js';
 const W=7,H=8,N=W*H,GL=Object.keys(GENS);
 const rnd=a=>a[Math.random()*a.length|0];
 export function init(){if(S.board)return;S.board=Array(N).fill(null);GL.forEach((g,i)=>S.board[i+1]={g,uses:0});
@@ -6,7 +6,7 @@ for(let i=0;i<8;i++)free(true)&&place({c:rnd(ORD),l:1});[16,19,37].forEach(i=>{i
 const freeCells=()=>S.board.map((x,i)=>x?-1:i).filter(i=>i>=0);
 const free=()=>freeCells().length;
 export function place(it){const f=freeCells();if(!f.length)return -1;const i=rnd(f);S.board[i]=it;return i}
-export function newOrders(){while(S.orders.length<3){const n=1+(Math.random()*2|0),items=[];for(let k=0;k<n;k++)items.push({c:rnd(ORD),l:1+(Math.random()*3|0)});const m=Math.max(...items.map(i=>i.l));S.orders.push({who:rnd(['👩‍🍳','👴','👧','🧑‍🎨','👵']),items,coins:20*m*n,stars:m>2?1:0,xp:5*m*n})}}
+export function newOrders(){while(S.orders.length<3){const n=1+(Math.random()*2|0),items=[];for(let k=0;k<n;k++)items.push({c:rnd(ORD),l:1+(Math.random()*3|0)});const m=Math.max(...items.map(i=>i.l));S.orders.push({who:rnd(CHARS),items,coins:20*m*n,stars:m>2?1:0,xp:5*m*n})}}
 export function tap(i){const c=S.board[i];if(!c||!c.g)return false;if(S.energy<1)return 'energy';const j=place({c:c.g,l:1});if(j<0)return 'full';snap();S.energy--;c.uses++;if(c.uses>=10){c.uses=0;c.cool=Date.now()+30000}save();beep(520);return j}
 export function merge(a,b){const A=S.board[a],B=S.board[b];if(a===b||!A||!A.c||A.g||A.web||A.box||A.bub)return 'no';
 if(!B){snap();S.board[b]=A;S.board[a]=null;save();return 'move'}
