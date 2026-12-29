@@ -26,8 +26,14 @@ with sync_playwright() as p:
     pg.mouse.move(a['x']+20,a['y']+20);pg.mouse.down();pg.mouse.move(c['x']+20,c['y']+20,steps=5);pg.mouse.up();pg.wait_for_timeout(200)
     print('drag merge ->',pg.evaluate("JSON.stringify([window.__x,document.querySelector('.cell[data-i=\"22\"] small')?.textContent])"))
     # визуальные проверки
-    pg.evaluate("""()=>{const s=JSON.parse(localStorage.cafe_save_v3||'{}');s.stars=40;s.done=['0.0','0.1','0.2'];s.choices={'0.2':2};s.bag=[{c:'sea',l:2}];localStorage.cafe_save_v3=JSON.stringify(s)}""");pg.reload();pg.wait_for_timeout(500);pg.evaluate("document.getElementById('modal').hidden=true")
+    pg.evaluate("""()=>{const s=JSON.parse(localStorage.cafe_save_v4||'{}');s.stars=40;s.done=['0.0','0.1','0.2'];s.choices={'0.2':2};s.bag=[{c:'sea',l:2}];localStorage.cafe_save_v4=JSON.stringify(s)}""");pg.reload();pg.wait_for_timeout(500);pg.evaluate("document.getElementById('modal').hidden=true")
     pg.click('[data-s=home]');pg.wait_for_timeout(500);pg.screenshot(path='/tmp/h1.png',clip={'x':0,'y':60,'width':420,'height':330})
     for m in ['shop','bag','wheel','daily']:
         pg.click(f'[data-m={m}]');pg.wait_for_timeout(300);pg.screenshot(path=f'/tmp/w_{m}.png');pg.evaluate("document.getElementById('modal').hidden=true")
     print('ERR',errs[:6])
+with sync_playwright() as p:
+    b=p.chromium.launch();pg=b.new_page(viewport={'width':420,'height':780});errs=[]
+    pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('requestfailed',lambda r:errs.append('FAIL '+r.url))
+    pg.goto('http://localhost:8123/index.html');pg.wait_for_timeout(600);pg.click('#modal button');pg.wait_for_timeout(2500)
+    pg.screenshot(path='/tmp/board.png');pg.click('[data-s=home]');pg.wait_for_timeout(2500);pg.screenshot(path='/tmp/home.png',clip={'x':0,'y':60,'width':420,'height':330})
+    print('broken imgs',pg.evaluate("[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src)"),errs)
