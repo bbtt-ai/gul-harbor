@@ -4,14 +4,4 @@ const SP={coffee:['r0c0','r0c2','r0c3','r0c4','r0c6'],bake:['r0c8','r0c9','r0c10
 const cache={};export const src=(c,l)=>`assets/items/${SP[c][l-1]}.png`;
 export function preload(){Object.keys(SP).forEach(c=>SP[c].forEach(n=>{const i=new Image();i.src=`assets/items/${n}.png`;cache[n]=i}))}
 export const icon=(c,l,cls='')=>`<img class="ic ${cls}" draggable="false" src="${src(c,l)}" alt="${CH[c][l-1]}">`;
-
-const sv=(b,c='ico')=>`<svg class="${c}" viewBox="0 0 24 24">${b}</svg>`;
-export const ICO={lock:sv('<rect x="5" y="10" width="14" height="11" rx="2.5" fill="#d9a03a" stroke="#8a5a34" stroke-width="1.5"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="#8a5a34" stroke-width="2.5"/>'),
-check:sv('<circle cx="12" cy="12" r="10" fill="#4cc03a" stroke="#2c8a22" stroke-width="1.5"/><path d="M7 12.5l3.5 3.5L17 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'),
-hammer:sv('<rect x="10.5" y="9" width="3" height="13" rx="1.2" fill="#a8672d"/><rect x="4" y="3" width="16" height="7" rx="2" fill="#aeb6bc" stroke="#6d777e" stroke-width="1.5"/>'),
-home:sv('<path d="M3 12L12 3l9 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 11v10h12V11" fill="#ffe7c2" stroke="#fff" stroke-width="1.5"/><rect x="10" y="14" width="4" height="7" fill="#d9603f"/>'),
-grid:sv('<g fill="#ffe7c2" stroke="#fff" stroke-width="1"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2" fill="#ffb347"/><rect x="3" y="13" width="8" height="8" rx="2" fill="#ffb347"/><rect x="13" y="13" width="8" height="8" rx="2"/></g>'),
-wheel:sv('<circle cx="12" cy="12" r="10" fill="#ffd45c" stroke="#b8860b" stroke-width="2"/><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" stroke="#b8860b" stroke-width="1.2"/><circle cx="12" cy="12" r="3" fill="#e2433a"/>'),
-pin:sv('<path d="M3 4h18L12 21z" fill="#e2433a" stroke="#8f1018" stroke-width="1.5"/>'),
-book:`<img class="ico" src="assets/items/p14_r2c8.png">`,star:`<img class="ico" src="assets/ui/star.png">`};
-export const rig=(src,sp=50,cls='')=>`<div class="rig ${cls}" style="--sp:${sp}%"><img class="bd" src="${src}" draggable="false"><img class="hd" src="${src}" draggable="false"></div>`;
+export const face=(w,c='face')=>`<img class="${c}" draggable="false" src="assets/chars/${/^g\d+$/.test(w)?w:'g1'}.png">`;
